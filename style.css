@@ -625,10 +625,13 @@ h2 {
   white-space: normal;
   display: -webkit-box;
   -webkit-box-orient: vertical;
+  -webkit-box-pack: center;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   min-height: 2.3em;
+  align-self: center;
   align-content: center;
+  text-align: center;
 }
 
 .empty-name {
