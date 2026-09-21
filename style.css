@@ -421,8 +421,8 @@ h1 {
 }
 
 .person-chips {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   justify-content: center;
   gap: 0.3rem;
   width: 100%;
@@ -436,9 +436,9 @@ h1 {
 }
 
 .person-chip {
-  flex: 1 1 calc(25% - 0.3rem);
+  width: 100%;
   min-width: 0;
-  max-width: 6.5rem;
+  max-width: none;
   min-height: 1.65rem;
   border: 1px solid rgba(125, 211, 252, 0.22);
   border-radius: 999px;
@@ -460,7 +460,6 @@ h1 {
 }
 
 .all-chip {
-  flex-grow: 0.65;
   border-color: rgba(94, 234, 212, 0.3);
 }
 
@@ -619,11 +618,17 @@ h2 {
 .person-name {
   min-width: 0;
   font-size: 0.78rem;
-  line-height: 1.2;
+  line-height: 1.15;
   font-weight: 800;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-height: 2.3em;
+  align-content: center;
 }
 
 .empty-name {
