@@ -251,6 +251,7 @@ function renderPersonChips() {
     activePerson = "";
     saveSelectedPerson(activePerson);
     renderPersonChips();
+    renderTopCards();
     renderList();
   });
   personChips.append(allChip);
@@ -264,6 +265,7 @@ function renderPersonChips() {
       activePerson = activePerson === name ? "" : name;
       saveSelectedPerson(activePerson);
       renderPersonChips();
+      renderTopCards();
       renderList();
     });
     personChips.append(chip);
@@ -287,7 +289,8 @@ function renderCard(day, options = {}) {
 
   const grid = div("parking-grid");
   day.assignments.forEach((assignment) => {
-    const cell = div("parking-cell");
+    const isSelectedPerson = activePerson && assignment.person === activePerson;
+    const cell = div(`parking-cell ${isSelectedPerson ? "selected-person" : ""}`);
     cell.append(div("parking-number", assignment.parking));
     cell.append(div(assignment.person ? "person-name" : "person-name empty-name", assignment.person || "ثبت نشده"));
     grid.append(cell);
