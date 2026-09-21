@@ -364,6 +364,50 @@ h1 {
   box-shadow: 0 0 0.25rem rgba(96, 165, 250, 0.46);
 }
 
+.today-panel.mahshid-parking-today .mini-car {
+  --car-width: 3.5rem;
+}
+
+.today-panel.mahshid-parking-today .mini-car::before {
+  background: linear-gradient(90deg, transparent, rgba(246, 74, 138, 0.9), transparent);
+}
+
+.today-panel.mahshid-parking-today .mini-car-vehicle {
+  bottom: 0;
+  height: 1.2rem;
+  animation-name: mahshid-car-patrol;
+  background: url("assets/icons/mahshid-sports-car.png") center bottom / contain no-repeat;
+  filter: drop-shadow(0 0.15rem 0.22rem rgba(246, 74, 138, 0.35));
+}
+
+.today-panel.mahshid-parking-today .mini-car-body,
+.today-panel.mahshid-parking-today .mini-car-wheel {
+  display: none;
+}
+
+@keyframes mahshid-car-patrol {
+  0% {
+    right: 0;
+    transform: scaleX(-1);
+  }
+  47% {
+    right: calc(100% - var(--car-width));
+    transform: scaleX(-1);
+  }
+  50% {
+    right: calc(100% - var(--car-width));
+    transform: scaleX(1);
+  }
+  97% {
+    right: 0;
+    transform: scaleX(1);
+  }
+  100% {
+    right: 0;
+    transform: scaleX(-1);
+  }
+}
+
 .wheel-front {
   right: 0.38rem;
 }

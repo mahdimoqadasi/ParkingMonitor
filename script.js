@@ -334,6 +334,7 @@ function renderParkingHint() {
     parkingHint.textContent = "نام خود را انتخاب کنید";
     parkingHint.classList.remove("active");
     todayPanel.classList.remove("has-parking-today");
+    todayPanel.classList.remove("mahshid-parking-today");
     return;
   }
 
@@ -343,6 +344,7 @@ function renderParkingHint() {
   const todayData = findByDate(today);
   const hasParkingToday = todayData?.assignments.some((assignment) => assignment.person === activePerson) || false;
   todayPanel.classList.toggle("has-parking-today", hasParkingToday);
+  todayPanel.classList.toggle("mahshid-parking-today", hasParkingToday && activePerson === "مهشید");
   const todayNumber = jalaliDateNumber(today);
   const personDays = schedule
     .filter((day) => matchesSearch(day, activePerson))
