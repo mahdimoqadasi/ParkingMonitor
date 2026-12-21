@@ -301,9 +301,17 @@ function saveSelectedPerson(person) {
 }
 
 function renderPersonChips() {
+  const todayNumber = jalaliDateNumber(browserJalaliDate(0));
   const names = [...new Set(
-    schedule.flatMap((day) => day.assignments.map((assignment) => assignment.person).filter(Boolean))
+    schedule
+      .filter((day) => jalaliDateNumber(day.date) >= todayNumber)
+      .flatMap((day) => day.assignments.map((assignment) => assignment.person).filter(Boolean))
   )].sort((a, b) => a.localeCompare(b, "fa"));
+
+  if (activePerson && !names.includes(activePerson)) {
+    activePerson = "";
+    saveSelectedPerson(activePerson);
+  }
 
   personChips.replaceChildren();
   const allChip = document.createElement("button");
